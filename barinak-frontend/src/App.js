@@ -8,7 +8,7 @@ function Home() {
   const [animals, setAnimals] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/animals')
+    axios.get('https://barinak-backend-gozde.onrender.com/api/animals')
       .then(res => setAnimals(res.data))
       .catch(err => console.error(err));
   }, []);
@@ -43,7 +43,7 @@ function Login({ setUser }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-        const res = await axios.post('http://localhost:5000/api/login', { email, sifre });
+        const res = await axios.post('https://barinak-backend-gozde.onrender.com/api/login', { email, sifre });
         if (res.data.success) {
             setUser(res.data.user);
             navigate(res.data.user.rol === 'admin' ? '/admin' : '/');
@@ -76,7 +76,7 @@ function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-        await axios.post('http://localhost:5000/api/register', form);
+        await axios.post('https://barinak-backend-gozde.onrender.com/api/register', form);
         alert("Kayıt Başarılı! Şimdi giriş yapabilirsin.");
         navigate('/login');
     } catch (error) {
@@ -110,7 +110,7 @@ function Basvuru({ user }) {
     e.preventDefault();
     if (!user) return alert("Önce giriş yapmalısın!");
 
-    await axios.post('http://localhost:5000/api/apply', {
+    await axios.post('https://barinak-backend-gozde.onrender.com/api/apply', {
         user_id: user.id,
         animal_id: id,
         basvuru_metni: not
@@ -141,8 +141,8 @@ function Admin() {
   const [duzenlemeModu, setDuzenlemeModu] = useState(null);
 
   const verileriGetir = () => {
-    axios.get('http://localhost:5000/api/applications').then(res => setBasvurular(res.data));
-    axios.get('http://localhost:5000/api/animals').then(res => setHayvanlar(res.data));
+    axios.get('https://barinak-backend-gozde.onrender.com/api/applications').then(res => setBasvurular(res.data));
+    axios.get('https://barinak-backend-gozde.onrender.com/api/animals').then(res => setHayvanlar(res.data));
   };
 
   useEffect(() => {
@@ -153,10 +153,10 @@ function Admin() {
     e.preventDefault();
     try {
         if (duzenlemeModu) {
-            await axios.put(`http://localhost:5000/api/animals/${duzenlemeModu}`, form);
+            await axios.put(`https://barinak-backend-gozde.onrender.com/api/animals/${duzenlemeModu}`, form);
             alert("Bilgiler güncellendi! ✅");
         } else {
-            await axios.post('http://localhost:5000/api/add-animal', form);
+            await axios.post('https://barinak-backend-gozde.onrender.com/api/add-animal', form);
             alert("Yeni dostumuz eklendi! 🐶");
         }
         setForm({ isim: '', tur: 'Kedi', yas: '', resim_url: '', aciklama: '' });
@@ -180,7 +180,7 @@ function Admin() {
   const handleSil = async (id) => {
     if(!window.confirm("Bu hayvanı silmek istediğine emin misin?")) return;
     try {
-        await axios.delete(`http://localhost:5000/api/animals/${id}`);
+        await axios.delete(`https://barinak-backend-gozde.onrender.com/api/animals/${id}`);
         verileriGetir();
     } catch (err) { alert("Silinemedi."); }
   };
@@ -193,7 +193,7 @@ function Admin() {
   const durumGuncelle = async (id, yeniDurum, email, hayvanIsim) => {
     if(!window.confirm(`"${yeniDurum}" olarak işaretlensin mi?`)) return;
     try {
-        await axios.post('http://localhost:5000/api/update-status', { id, durum: yeniDurum, email, hayvan_isim: hayvanIsim });
+        await axios.post('https://barinak-backend-gozde.onrender.com/api/update-status', { id, durum: yeniDurum, email, hayvan_isim: hayvanIsim });
         verileriGetir();
     } catch (err) { alert("Hata."); }
   };
